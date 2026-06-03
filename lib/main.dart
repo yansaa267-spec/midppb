@@ -9,175 +9,230 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Tugas Layout PPB',
-      home: const HomePage(),
+      home: PaymentUI(),
     );
   }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class PaymentUI extends StatelessWidget {
+  const PaymentUI({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> items = [
+      {
+        "icon": Icons.water_drop,
+        "title": "Water",
+        "color": Colors.lightBlue,
+      },
+      {
+        "icon": Icons.lightbulb,
+        "title": "Electricity",
+        "color": Colors.amber,
+      },
+      {
+        "icon": Icons.local_fire_department,
+        "title": "Gas",
+        "color": Colors.deepOrange,
+      },
+      {
+        "icon": Icons.shopping_bag,
+        "title": "Shopping",
+        "color": Colors.pink,
+      },
+      {
+        "icon": Icons.phone_android,
+        "title": "Phone",
+        "color": Colors.indigo,
+      },
+      {
+        "icon": Icons.credit_card,
+        "title": "Credit Card",
+        "color": Colors.green,
+      },
+      {
+        "icon": Icons.shield,
+        "title": "Insurance",
+        "color": Colors.teal,
+      },
+      {
+        "icon": Icons.home,
+        "title": "Mortgage",
+        "color": Colors.deepPurple,
+      },
+      {
+        "icon": Icons.receipt_long,
+        "title": "Other Bills",
+        "color": Colors.blueGrey,
+      },
+    ];
+
     return Scaffold(
-      backgroundColor: const Color(0xfff2f6ff),
-      appBar: AppBar(
-        title: const Text('Tugas Layout PPB'),
-        centerTitle: true,
-        backgroundColor: Colors.green,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.green,
-                borderRadius: BorderRadius.circular(18),
+      backgroundColor: Colors.grey.shade300,
+      body: Center(
+        child: Container(
+          width: 360,
+          height: 650,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(25),
+            boxShadow: const [
+              BoxShadow(
+                blurRadius: 10,
+                color: Colors.black26,
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Dashboard Mahasiswa',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                    ),
+            ],
+          ),
+          child: Column(
+            children: [
+              // HEADER
+              Container(
+                height: 180,
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF2E4374),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(25),
+                    topRight: Radius.circular(25),
                   ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Pemrograman Perangkat Bergerak',
-                    style: TextStyle(color: Colors.white70, fontSize: 16),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Card(
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const Padding(
-                padding: EdgeInsets.all(16),
-                child: Row(
+                ),
+                child: Column(
                   children: [
-                    CircleAvatar(
-                      radius: 35,
-                      backgroundColor: Colors.green,
-                      child: Icon(Icons.person, color: Colors.white, size: 40),
-                    ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Andi Aldiyansyah Ahmad',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
+                    const SizedBox(height: 10),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: const [
+                        Icon(Icons.menu,
+                            color: Colors.white),
+                        Text(
+                          "PAYMENT",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(height: 5),
-                          Text('Teknik Informatika'),
-                          Text('Semester 4 - Kelas D'),
-                        ],
-                      ),
+                        ),
+                        Icon(Icons.settings,
+                            color: Colors.white),
+                      ],
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    const Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 30,
+                          backgroundColor: Colors.white,
+                          child: Icon(
+                            Icons.person,
+                            size: 40,
+                            color: Color(0xFF2E4374),
+                          ),
+                        ),
+                        SizedBox(width: 15),
+                        Column(
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "BALANCE",
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12,
+                              ),
+                            ),
+                            Text(
+                              "\$4,180.20",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 28,
+                                fontWeight:
+                                    FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-            ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 15),
 
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Menu Aplikasi',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              Expanded(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20),
+                  child: GridView.builder(
+                    physics:
+                        const NeverScrollableScrollPhysics(),
+                    itemCount: items.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 15,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 1.0,
+                    ),
+                    itemBuilder: (context, index) {
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircleAvatar(
+                            radius: 28,
+                            backgroundColor:
+                                items[index]["color"],
+                            child: Icon(
+                              items[index]["icon"],
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                          ),
+
+                          const SizedBox(height: 5),
+
+                          Text(
+                            items[index]["title"],
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow:
+                                TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
               ),
-            ),
 
-            const SizedBox(height: 12),
-
-            GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              children: const [
-                MenuCard(icon: Icons.book, title: 'Materi'),
-                MenuCard(icon: Icons.assignment, title: 'Tugas'),
-                MenuCard(icon: Icons.schedule, title: 'Jadwal'),
-                MenuCard(icon: Icons.grade, title: 'Nilai'),
-              ],
-            ),
-
-            const SizedBox(height: 20),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+              const Padding(
+                padding: EdgeInsets.only(
+                  right: 20,
+                  bottom: 15,
+                ),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    "more >>",
+                    style: TextStyle(
+                      color: Colors.lightBlue,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ),
-              child: const Text(
-                'Aplikasi ini dibuat menggunakan widget layout Flutter seperti '
-                'Column, Row, Container, Card, GridView, Padding, dan '
-                'SingleChildScrollView.',
-                style: TextStyle(fontSize: 15),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class MenuCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-
-  const MenuCard({
-    super.key,
-    required this.icon,
-    required this.title,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 45, color: Colors.green),
-          const SizedBox(height: 10),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
